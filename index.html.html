@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ALINAWWWWW</title>
+<meta name="claude:search" content="A dreamy, mobile-first romantic website in pink, cream and rose gold with red roses: a heart-shaped lock, a storybook birthday page, a love letter in an envelope, playful pet-name cards, a kitty with biceps and a rose garden. Includes a small music player.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#FFF3F6;--bg2:#FDE0EA;--ink:#4A2236;--soft:#8A5A70;--card:#FFFBF4;--pink:#F6A9C4;--gold:#B76E79;--red:#C8102E;--line:#F1C6D6;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#2B1622;--bg2:#3D1F31;--ink:#FFE8F0;--soft:#E3B9CB;--card:#4A2A3C;--line:#6A3A52}}
+:root[data-theme="dark"]{--bg1:#2B1622;--bg2:#3D1F31;--ink:#FFE8F0;--soft:#E3B9CB;--card:#4A2A3C;--line:#6A3A52}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:linear-gradient(160deg,var(--bg1),var(--bg2));color:var(--ink);font:500 19px/1.65 "Cormorant Garamond",Georgia,serif;overflow:hidden}
+.hand,h1,h2{font-family:Caveat,"Segoe Script","Bradley Hand",cursive;font-weight:700;line-height:1.1}
+h1{font-size:clamp(46px,13vw,72px);margin:0}
+h2{font-size:clamp(34px,9vw,48px);margin:0 0 10px}
+button{font:inherit;color:inherit;border:0;cursor:pointer;background:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn{background:var(--pink);color:#4A2236;font-weight:700;padding:12px 28px;border-radius:999px;box-shadow:0 4px 0 var(--gold);transition:transform .15s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--gold)}
+.btn[disabled]{opacity:.55;cursor:default}
+#fx{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#fx span{position:absolute;bottom:-40px;animation:up linear infinite;opacity:.8}
+.petal{width:12px;height:16px;background:var(--red);border-radius:80% 0 80% 0;opacity:.55!important}
+@keyframes up{to{transform:translateY(-110vh) rotate(200deg)}}
+#app{position:fixed;inset:0}
+.page{position:absolute;inset:0;overflow-y:auto;padding:calc(env(safe-area-inset-top,0px) + 72px) 22px calc(env(safe-area-inset-bottom,0px) + 118px);opacity:0;visibility:hidden;transform:translateY(18px);transition:opacity .6s,transform .6s,visibility .6s}
+.page.on{opacity:1;visibility:visible;transform:none}
+.in{max-width:520px;margin:0 auto;text-align:center}
+.sub{color:var(--soft);font-style:italic}
+.paper{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:24px 22px;box-shadow:5px 5px 0 var(--pink);text-align:left}
+.paper p{margin:0 0 14px}
+/* top & bottom bars */
+#top,#bot{position:fixed;left:0;right:0;display:none;z-index:5}
+#top{top:0;padding:calc(env(safe-area-inset-top,0px) + 12px) 18px 8px;justify-content:space-between;align-items:center}
+#bot{bottom:0;padding:8px 14px calc(env(safe-area-inset-bottom,0px) + 12px);flex-direction:column;gap:8px;background:linear-gradient(transparent,var(--bg2) 40%)}
+.bar{display:none}
+body.in-app #top,body.in-app #bot{display:flex}
+.dots{display:flex;gap:7px}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--line);transition:.4s}
+.dots i.on{background:var(--red);transform:scale(1.35)}
+.nav{display:flex;justify-content:center;gap:10px}
+.nav .btn{padding:9px 20px}
+#pl{display:none;align-items:center;gap:10px;justify-content:center;font-size:16px}
+#pl.has{display:flex}
+#pl input{width:90px;accent-color:var(--gold)}
+/* lock */
+.lock{width:150px;margin:8px auto 4px;display:block;filter:drop-shadow(0 8px 14px rgba(183,110,121,.35))}
+.lock .sh{transition:transform .8s;transform-origin:30px 56px}
+.lock.open .sh{transform:translateY(-14px) rotate(-28deg)}
+.lock.open{animation:pop .7s}
+@keyframes pop{50%{transform:scale(1.12)}}
+#pw{width:200px;text-align:center;font:700 34px Caveat,cursive;letter-spacing:.45em;padding:6px 0 6px .45em;border:0;border-bottom:3px solid var(--gold);background:transparent;color:var(--ink)}
+#err{min-height:54px;margin-top:10px;color:var(--red);font-weight:700}
+#err.show{animation:bob .6s}
+@keyframes bob{20%{transform:translateY(-10px)}40%{transform:translateY(0)}60%{transform:translateY(-5px)}80%{transform:translateX(-5px)}}
+/* story */
+.tl{height:4px;background:var(--line);border-radius:4px;margin:14px auto 22px;max-width:240px;overflow:hidden}
+.tl i{display:block;height:100%;width:0;background:var(--red);transition:width 14s linear}
+.page.on .tl i{width:100%}
+.st p{opacity:0;transform:translateY(14px);transition:.9s;margin:0 0 16px}
+.st p.on{opacity:1;transform:none}
+/* envelope */
+.env{position:relative;width:260px;height:170px;margin:28px auto 18px;background:#F6A9C4;border-radius:8px;box-shadow:0 8px 20px rgba(183,110,121,.35)}
+.env .fl{position:absolute;top:0;left:0;right:0;height:100px;background:#EF8FB0;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s;z-index:3}
+.env .bd{position:absolute;inset:0;background:#FBC4D8;clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);border-radius:8px;z-index:2}
+.env .seal{position:absolute;top:84px;left:50%;width:26px;height:26px;margin-left:-13px;background:var(--red);border-radius:50%;z-index:4;transition:opacity .4s}
+.env.open .fl{transform:rotateX(180deg);z-index:1}
+.env.open .seal{opacity:0}
+#ltr{display:none}
+#ltr.on{display:block;animation:rise .9s both}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}}
+/* names */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.nm{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 10px;min-height:96px;font-family:Caveat,cursive;font-size:26px;font-weight:700;line-height:1.15;box-shadow:3px 3px 0 var(--pink);transition:transform .2s}
+.nm small{display:none;font:500 16px/1.35 "Cormorant Garamond",serif;margin-top:6px}
+.nm.on{background:var(--pink);color:#4A2236;animation:pop .5s;grid-column:1/-1}
+.nm.on small{display:block}
+/* kitty */
+.kit{width:min(300px,80vw);display:block;margin:6px auto}
+.kit .bi{transform-box:fill-box;transform-origin:center;transition:transform .3s}
+.flexing .bi{animation:pump .45s 4 alternate}
+.flexing .kb{animation:hop .45s 4 alternate}
+@keyframes pump{to{transform:scale(1.4) rotate(-6deg)}}
+@keyframes hop{to{transform:translateY(-8px)}}
+#sec{min-height:34px;font-weight:700;color:var(--red);margin-top:12px}
+/* garden */
+.gar{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;min-height:110px;margin:10px 0}
+.gar svg{width:54px;animation:sway 3.4s ease-in-out infinite;transform-origin:50% 100%}
+.gar svg:nth-child(even){animation-delay:-1.4s}
+@keyframes sway{50%{transform:rotate(6deg)}}
+.gar svg.new{animation:grow .8s both,sway 3.4s 1s ease-in-out infinite}
+@keyframes grow{from{transform:scale(0) translateY(30px)}}
+#rm{min-height:60px;font-style:italic;font-size:22px}
+/* heart */
+.hb{width:110px;margin:24px auto 0;animation:beat 1.3s ease-in-out infinite}
+@keyframes beat{15%{transform:scale(1.18)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="rose" viewBox="0 0 100 130"><path d="M50 72V126" stroke="#4E8A55" stroke-width="5" fill="none"/><path d="M50 104C70 92 82 96 86 104 74 112 60 112 50 104ZM50 92C32 82 20 86 16 94 28 102 40 102 50 92Z" fill="#5E9C66"/><circle cx="50" cy="44" r="36" fill="#B00D28"/><path d="M26 38Q50 10 74 38 66 72 50 72 34 72 26 38Z" fill="#D9223E"/><path d="M36 42Q50 24 64 42 60 62 50 62 40 62 36 42Z" fill="#A00B24"/><path d="M42 44Q50 34 58 44 54 54 50 54 46 54 42 44Z" fill="#7A0719"/></symbol>
+<symbol id="hrt" viewBox="0 0 120 110"><path d="M60 104C8 66 2 30 30 20 46 15 58 26 60 36 62 26 74 15 90 20 118 30 112 66 60 104Z" fill="#F6A9C4" stroke="#B76E79" stroke-width="3"/></symbol>
+</defs></svg>
+<div id="fx" aria-hidden="true"></div>
+
+<div id="top"><button class="btn" id="home" style="padding:6px 16px;font-size:16px">Home</button><div class="dots" id="dots" role="progressbar" aria-label="Progress"></div></div>
+<div id="bot"><div id="pl"><button class="btn" id="pp" style="padding:5px 16px;font-size:15px">Play</button><span id="tt"></span><input type="range" id="vol" min="0" max="1" step="0.05" value="0.6" aria-label="Volume"></div>
+<div class="nav"><button class="btn" id="bk">Back</button><button class="btn" id="nx">Next</button></div></div>
+
+<div id="app">
+<!-- 0 LOCK -->
+<section class="page on" id="p0"><div class="in">
+<h1>ALINAWWWWW 🩷</h1>
+<p class="sub">A little something made exclusively for you.</p>
+<svg class="lock" id="lock" viewBox="0 0 120 130" aria-hidden="true"><g class="sh"><path d="M36 58V38a24 24 0 0 1 48 0v20" fill="none" stroke="#B76E79" stroke-width="9" stroke-linecap="round"/></g><path d="M60 126C6 88 0 52 28 42 46 36 58 48 60 58 62 48 74 36 92 42 120 52 114 88 60 126Z" fill="#F6A9C4" stroke="#B76E79" stroke-width="3"/><circle cx="60" cy="72" r="8" fill="#8A3A52"/><rect x="57" y="76" width="6" height="16" rx="3" fill="#8A3A52"/></svg>
+<p>Before entering this little universe, prove that you’re the owner of this beautiful name.</p>
+<input id="pw" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="Four digit password" placeholder="••••">
+<div id="err" role="alert"></div>
+</div></section>
+
+<!-- 1 BIRTH -->
+<section class="page" id="p1"><div class="in">
+<h2>8 July 2007</h2><div class="hand" style="font-size:34px;color:var(--red)">11:30 AM</div>
+<div class="tl"><i></i></div>
+<div class="st paper" id="story">
+<p>On 8 July 2007, exactly at 11:30 AM, a beautiful soul opened her eyes in this world.</p>
+<p>A world where her cute little husband was already existing.</p>
+<p>Sadly, he couldn’t come to the hospital to meet her that day.</p>
+<p>But he had one little promise to make.</p>
+<p>One day, when a little girl with the same beautiful eyes as hers, carrying a little bit of her mother’s childish behaviour, would be born, her father would surely come to meet her and hold her in his hands.</p>
+<p>Until then, he had to wait for his little sunshine to grow up.</p>
+</div></div></section>
+
+<!-- 2 APOLOGY -->
+<section class="page" id="p2"><div class="in">
+<div class="env" id="env"><div class="bd"></div><div class="fl"></div><div class="seal"></div></div>
+<button class="btn" id="say">I wanna say something</button>
+<div class="paper" id="ltr" style="margin-top:24px">
+<p>My Linawwwwww,</p>
+<p>I hope this little message lands well. Fingers crossed, so my love. 😅</p>
+<p>I want to say sorry for last night.</p>
+<p>I know you’re so forgiving and such a beautiful soul, but Linaw, I try to become better day by day.</p>
+<p>I promise you something: my apologies will never become an excuse to repeat the same mistakes.</p>
+<p>The apology might be one time, but my efforts to change, improve and not repeat the same mistakes will be forever. ♾️</p>
+<p>You’re my Apricity, my Liebestod.</p>
+<p>And my favourite little human in this entire universe.</p>
+<p>I don’t expect you to forget everything instantly. I just want to keep becoming someone who understands you better, treats your feelings more carefully and makes you feel loved.</p>
+<p>I love you, my girl.</p>
+<svg viewBox="0 0 100 130" width="64" style="display:block;margin:0 auto" aria-hidden="true"><use href="#rose"/></svg>
+</div></div></section>
+
+<!-- 3 NAMES -->
+<section class="page" id="p3"><div class="in">
+<h2>How many names does one little kitty have?</h2><p class="sub">Tap each one.</p>
+<div class="grid" id="names"></div></div></section>
+
+<!-- 4 KITTY -->
+<section class="page" id="p4"><div class="in">
+<h2>MY PERSONAL BODYGUARD</h2>
+<svg class="kit" id="kit" viewBox="0 0 240 270" role="img" aria-label="A cute pink kitty with a bow, a red cape and big muscular arms">
+<path d="M72 125Q120 98 168 125L204 248Q120 226 36 248Z" fill="#D9223E"/>
+<g class="kb"><ellipse cx="120" cy="190" rx="44" ry="52" fill="#F6A9C4"/>
+<path d="M82 62L72 14 112 44Z" fill="#F6A9C4"/><path d="M158 62L168 14 128 44Z" fill="#F6A9C4"/><path d="M84 52L80 28 100 44Z" fill="#EF8FB0"/>
+<circle cx="120" cy="96" r="50" fill="#F6A9C4"/>
+<g transform="translate(160 52)"><path d="M0 0L24-13V13ZM0 0L-24-13V13Z" fill="#C8102E"/><circle r="5.5" fill="#8E0A21"/></g>
+<circle cx="100" cy="94" r="6" fill="#4A2236"/><circle cx="140" cy="94" r="6" fill="#4A2236"/><circle cx="102" cy="92" r="2" fill="#fff"/><circle cx="142" cy="92" r="2" fill="#fff"/>
+<ellipse cx="88" cy="110" rx="9" ry="5" fill="#EF8FB0"/><ellipse cx="152" cy="110" rx="9" ry="5" fill="#EF8FB0"/>
+<path d="M114 106h12l-6 7Z" fill="#B76E79"/><path d="M120 113q-8 10-16 2M120 113q8 10 16 2" stroke="#4A2236" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<path d="M60 104l24 4M60 116l24-2M180 104l-24 4M180 116l-24-2" stroke="#B76E79" stroke-width="2"/>
+<g class="bi"><path d="M82 160L46 168 52 118" stroke="#E58FAE" stroke-width="34" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M82 160L46 168 52 118" stroke="#F6A9C4" stroke-width="28" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="52" cy="112" r="17" fill="#F6A9C4" stroke="#E58FAE" stroke-width="3"/></g>
+<g class="bi"><path d="M158 160L194 168 188 118" stroke="#E58FAE" stroke-width="34" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M158 160L194 168 188 118" stroke="#F6A9C4" stroke-width="28" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="188" cy="112" r="17" fill="#F6A9C4" stroke="#E58FAE" stroke-width="3"/></g>
+<path d="M120 170l8 14h-16Z" fill="#C8102E"/></g></svg>
+<div class="paper" style="text-align:center"><p>People have bodyguards.</p><p>I have a kitty with biceps.</p><p>She might be tiny and adorable, but apparently her biceps are responsible for my entire security system.</p><p style="margin:0">Nobody messes with her husband.</p></div>
+<p><button class="btn" id="flex" style="margin-top:18px">Test your biceps</button></p>
+<div id="sec" class="hand" style="font-size:30px"></div>
+</div></section>
+
+<!-- 5 GARDEN -->
+<section class="page" id="p5"><div class="in">
+<h2>For the girl who deserves a thousand roses.</h2>
+<div class="gar" id="gar"></div>
+<div id="rm" aria-live="polite"></div>
+<p><button class="btn" id="pick">Pick a rose</button></p>
+<p class="sub" id="cnt">0 of 5 collected</p>
+</div></section>
+
+<!-- 6 LAST -->
+<section class="page" id="p6"><div class="in">
+<h2>Before you leave…</h2>
+<div class="paper">
+<p>Dear ALINAWWWWW,</p>
+<p>I don’t know how to fit an entire universe of feelings into a little website.</p>
+<p>But I wanted to make something that belongs to you.</p>
+<p>Something you can open whenever you want a little smile.</p>
+<p>You’re my Apricity.</p><p>My Liebestod.</p><p>My Linawwwwww.</p>
+<p>And my favourite little kitty with suspiciously powerful biceps.</p>
+<p>Thank you for existing.</p>
+<p style="margin:0">With love,<br>Your Hassan.</p></div>
+<svg class="hb" viewBox="0 0 120 110" aria-hidden="true"><use href="#hrt"/></svg>
+</div></section>
+</div>
+
+<script>
+/* ===== EASY SETTINGS =====
+   PASSWORD: change the 4 digits here. This is a cute access gate, not real security:
+   anyone who views the page source can read it. For true privacy, use server-side login.
+   TRACKS: one entry per page (lock, birth, apology, names, kitty, garden, last).
+   Put a legally obtained audio file URL in src (a relative file next to this page, e.g. "songs/one.mp3").
+   Pages with src "" keep the previous song playing; with no songs at all, the player stays hidden. */
+var PASSWORD="0807";
+var TRACKS=[{title:"",src:""},{title:"",src:""},{title:"",src:""},{title:"",src:""},{title:"",src:""},{title:"",src:""},{title:"",src:""}];
+
+var $=function(i){return document.getElementById(i)};
+var pages=document.querySelectorAll(".page"),cur=0,timers=[];
+/* background: five hearts, five stars, drifting petals */
+var fx=$("fx");
+function drift(txt,cls,n,size){for(var i=0;i<n;i++){var s=document.createElement("span");if(txt)s.textContent=txt;if(cls)s.className=cls;s.style.left=(8+i*(84/n)+Math.random()*6)+"%";s.style.fontSize=size+"px";s.style.animationDuration=(14+Math.random()*10)+"s";s.style.animationDelay=(-Math.random()*20)+"s";fx.appendChild(s)}}
+drift("🩷","",5,22);drift("✨","",5,16);drift("","petal",8,0);
+/* dots */
+var dots=$("dots");for(var d=1;d<7;d++){dots.appendChild(document.createElement("i"))}
+/* names */
+var NAMES=[["Linawwwwww","Five letters, an unreasonable number of W’s, and an entire universe of love."],["Meri Jaan","My favourite person, my favourite notification and my favourite reason to smile."],["Mera Bachaw","My safe place, my protector, the one who always has my back. Biceps included."],["Kittyyyyy","Your cuteness is suspicious. Your biceps are even more suspicious."],["ALINAWWWWW","The loud version of your name, because you deserve to be announced like a celebration."],["My Apricity","The warmth of the winter sun. That’s exactly what you are to me."],["My Liebestod","A word for a love so big it feels bigger than the whole world. I borrowed it just for you."]];
+NAMES.forEach(function(n){var b=document.createElement("button");b.className="nm";b.innerHTML=n[0]+"<small></small>";b.querySelector("small").textContent=n[1];b.onclick=function(){var was=b.classList.contains("on");document.querySelectorAll(".nm").forEach(function(x){x.classList.remove("on")});if(!was)b.classList.add("on")};$("names").appendChild(b)});
+/* navigation */
+function show(i){
+  timers.forEach(clearTimeout);timers=[];
+  pages[cur].classList.remove("on");cur=i;pages[i].classList.add("on");pages[i].scrollTop=0;
+  document.body.classList.toggle("in-app",i>0);
+  var k=dots.children;for(var j=0;j<k.length;j++)k[j].classList.toggle("on",j===i-1);
+  $("bk").disabled=i<=1;$("nx").disabled=i>=6;
+  if(i===1)story();
+  music(i);
+}
+$("nx").onclick=function(){if(cur<6)show(cur+1)};
+$("bk").onclick=function(){if(cur>1)show(cur-1)};
+$("home").onclick=function(){show(1)};
+function story(){var ps=document.querySelectorAll("#story p");ps.forEach(function(p,i){p.classList.remove("on");timers.push(setTimeout(function(){p.classList.add("on")},700+i*2300))})}
+/* lock */
+$("pw").addEventListener("input",function(){
+  var v=this.value.replace(/\D/g,"");this.value=v;
+  if(v.length<4){$("err").textContent="";return}
+  if(v===PASSWORD){$("lock").classList.add("open");this.disabled=true;$("err").textContent="";setTimeout(function(){show(1)},1400)}
+  else{var e=$("err");e.classList.remove("show");void e.offsetWidth;e.textContent="Ohhh, you forgot Hassan’s lucky number? 🩷";e.classList.add("show");this.value=""}
+});
+/* envelope */
+$("say").onclick=function(){$("env").classList.add("open");this.style.display="none";setTimeout(function(){$("ltr").classList.add("on");$("ltr").scrollIntoView({behavior:"smooth",block:"start"})},700)};
+/* kitty */
+$("flex").onclick=function(){var k=$("kit");k.classList.remove("flexing");void k.getBoundingClientRect();k.classList.add("flexing");$("sec").textContent="";setTimeout(function(){$("sec").textContent="Security level: Hassan is protected FOREVER."},1000)};
+/* roses */
+var RM=["One rose for your beautiful smile.","One for your childish little behaviour.","One for your beautiful heart.","One for the happiness you bring.","And one simply because you’re you."],rc=0;
+$("pick").onclick=function(){
+  if(rc>=5)return;
+  var s=document.createElementNS("http://www.w3.org/2000/svg","svg");s.setAttribute("viewBox","0 0 100 130");s.setAttribute("class","new");s.innerHTML='<use href="#rose"/>';$("gar").appendChild(s);
+  $("rm").textContent=RM[rc];rc++;$("cnt").textContent=rc+" of 5 collected";
+  if(rc===5){this.disabled=true;this.textContent="Garden complete";setTimeout(function(){$("rm").textContent=RM[4]+" Your garden is complete."},2400)}
+};
+/* music */
+var au=new Audio(),playing=false,loaded="";
+var any=TRACKS.some(function(t){return t.src});
+if(any)$("pl").classList.add("has");
+au.loop=true;au.volume=.6;
+function music(i){
+  var t=TRACKS[i];if(!any||!t)return;
+  if(t.src&&t.src!==loaded){loaded=t.src;au.src=t.src;$("tt").textContent=t.title;if(playing)au.play().catch(function(){})}
+}
+$("pp").onclick=function(){
+  if(!loaded){var t=TRACKS[cur].src?TRACKS[cur]:TRACKS.filter(function(x){return x.src})[0];loaded=t.src;au.src=t.src;$("tt").textContent=t.title}
+  if(playing){au.pause();playing=false;this.textContent="Play"}else{au.play().then(function(){playing=true;$("pp").textContent="Pause"}).catch(function(){$("tt").textContent="Audio unavailable"})}
+};
+$("vol").oninput=function(){au.volume=this.value};
+</script>
+</body>
+</html>
